@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Q4 Drill 2</title>
+
+<style>
+
+body{
+    font-family: monospace;
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* gradient background similar to your image */
+    background: linear-gradient(120deg,#0f3c4d,#ff7a18,#ffd200);
+}
+
+
+
+.container{
+    background:#1e2429;
+    padding:40px;
+    border-radius:20px;
+    width:500px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    color:white;
+}
+
+h1{
+    color:#ffb400;
+}
+
+.note{
+    font-size:12px;
+    color:#cfcfcf;
+}
+
+label{
+    margin-top:20px;
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border-radius:6px;
+    border:none;
+    margin-top:5px;
+    font-family:monospace;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 18px;
+    border:none;
+    border-radius:6px;
+    background:#ffb400;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#ffc83d;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Heat Index Checker</h1>
+
+<p class="note">
+▼ Note:<br>
+Input the temperature (°C) and humidity (%), then click Check
+to see the heat index and its status.
+</p>
+
+<label>Degree in °C</label>
+<input type="number" id="temp" placeholder="input degree value">
+
+<label>humidity in %</label>
+<input type="number" id="humidity" placeholder="Input percentage value">
+
+<button onclick="checkHeat()">Check</button>
+
+</div>
+
+<script>
+
+function checkHeat(){
+
+let T = parseFloat(document.getElementById("temp").value);
+let R = parseFloat(document.getElementById("humidity").value);
+
+if(isNaN(T) || isNaN(R)){
+alert("Please enter temperature and humidity");
+return;
+}
+
+
+let Tf = (T * 9/5) + 32;
+
+
+let HI =
+-42.379 +
+2.04901523 * Tf +
+10.14333127 * R -
+0.22475541 * Tf * R -
+0.00683783 * Tf * Tf -
+0.05481717 * R * R +
+0.00122874 * Tf * Tf * R +
+0.00085282 * Tf * R * R -
+0.00000199 * Tf * Tf * R * R;
+
+
+let HIc = (HI - 32) * 5/9;
+
+let status = "";
+
+if(HIc < 27) status = "Normal";
+else if(HIc < 32) status = "Warm";
+else if(HIc < 41) status = "Hot";
+else if(HIc < 54) status = "Very Hot";
+else status = "Extreme Heat";
+
+
+
+alert(
+"Heat Index: " + HIc.toFixed(1) + "°C\n\nStatus: " + status
+);
+
+}
+
+</script>
+
+</body>
+</html>
